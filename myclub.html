@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!------------------------------ METADATA -------------------------------->
+
+<head>
+    <title>HUFS Chess Club</title>
+    <link rel="icon" type="image/x-icon" href="/images/chess_logo.png">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/lightmode.css">
+    <script src="js/1-objects.js" defer></script>
+    <script src="js/2-appearance.js" defer></script>
+    <script src="js/3-searchTable.js" defer></script>
+    <script src="js/4-form.js" defer></script>
+    <script src="js/5-interestList.js" defer></script>
+    <script src="js/6-maps.js" defer></script>
+    <script src="js/7-countdown.js" defer></script>
+    <script src="js/8-event-handling.js" defer></script>
+
+
+</head>
+
+<!------------------------------ BODY -------------------------------->
+
+<body id="home">
+    <!------------------------------ HEADER -------------------------------->
+    <header>
+        <div id="header-content" class="header-content">
+            <!------------ Header Left Side / Home ------------>
+            <div class="header-left">
+                <a href="https://www.hufs.ac.kr/user/indexMain.action" target="_blank">
+                    <img src="images/chess_logo.png" alt="Chess Club Logo" width="80" height="90">
+                </a>
+                <div class="header-text">
+                    <h1>Chess Club</h1>
+                    <h2>Hankuk University of Foreign Studies</h2>
+                    <p>A welcoming place to learn, play, and enjoy chess together.</p>
+                </div>
+            </div>
+
+            <!------------ Header Right Side / Nav ------------>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#about_id">About us</a></li>
+                    <li class="dropdown">
+                        <a href="#events">Activities & Events ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="#activities-table">Club Activities</a></li>
+                            <li><a href="#event-gallery">Event Gallery</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#membership_id">Membership</a></li>
+                    <li><a href="#rules_facts">Club Rules & Fun Facts</a></li>
+                    <li><a class="active" href="#form-section">Registration Form</a></li>
+                </ul>
+            </nav>
+            <button id="modeBtn">Dark Mode</button>
+            <p id="clock">20:55:22</p>
+        </div>
+    </header>
+    <!------------------------------ MAIN -------------------------------->
+    <main>
+        <!------------ Section 1 - Header (Front page) ------------>
+        <section id="intro-section">
+            <div class="intro-section-content">
+
+                <div class="intro-heading">
+                    <h1 id="club-title">HUFS Chess Club</h1>
+                    <hr class="header-line">
+                </div>
+                <h2>Welcome to the HUFS own chess club!</h2>
+
+                <!-- Motivation slider -->
+                <h2 id="quote-id">To be a great champion, you must believe you are the best.!</h2>
+                <button type="button" id="quoteBtn">Click for love!♥️</button>
+
+                <!-- Announcements -->
+                <div class="announcement-container">
+                    <button type="button" id="announcement-btn">
+                        Show Club Announcement
+                    </button>
+
+                    <p id="announcement-msg" class="hidden">
+                        <span style="font-weight: bold;">Club Announemencts</span> <br>
+                        🏅 Three members of HUFS chess club just won Mens Classical Chess Cup!
+                        <br> <br>
+                        📢 Our next chess tournament is approaching! <br>
+                        Register now and put your skills to the test.
+                        <br> <br>
+                        ♟️ Struggling with your endgame or opening traps? <br>
+                        Join this week's strategy workshop to sharpen your board vision.
+                        <br> <br>
+                        ☕ Ready for some casual games and good company? <br>
+                        Drop by our Friday night open play—all skill levels welcome!
+                    </p>
+                </div>
+
+                <h3>
+                    <a id="register-link" class="register-link" href="#form-section">
+                        Register here!
+                    </a>
+                </h3>
+
+            </div>
+
+            <!------------ Main Chess Image ------------>
+            <div class="intro-section-image">
+                <img id="intro-image" src="images/cute-chess-pieces.png" alt="Chess Knights" width="600" height="400">
+                <button id="change-image" onclick="onChangeImage()">Change Team!</button>
+            </div>
+        </section>
+
+        <!------------ Section 2 - About Us ------------>
+        <section id="about_id">
+            <div class="section-content">
+                <!------------ Club History + Background ------------>
+                <article>
+                    <div style=" border-bottom: 1px solid #FFFFFF;">
+                        <h1> &#128218; About us </h1>
+
+                        <!-- Adjust font size of description -->
+
+                        <div class="font-size-box">
+                            <label> Increase/Decrease font size</label>
+                            <div class="font-size-controls">
+                                <select id="font-size">
+                                    <option value="14">Small</option>
+                                    <option value="16" selected>Normal</option>
+                                    <option value="18">Large</option>
+                                    <option value="24">Extra Large</option>
+                                </select>
+                                <button type="button" id="decrease-font">A−</button>
+                                <button type="button" id="increase-font">A+</button>
+                            </div>
+                        </div>
+                        <!-- Club description -->
+                        <h3>History</h3>
+                        <p class="club-description" id="about-us-intro"></p>
+                        <h3>Ambition</h3>
+                        <p class="club-description">
+                            The purpose of the club is to provide a platform for chess enthusiasts to meet, learn, and
+                            play together, and hope that the club will foster an evironment in which members can help
+                            each
+                            other improve while having fun.
+                        </p>
+                        <h3>Background</h3>
+                        <p class="club-description">
+                            The club is open to all students at HUFS, regardless of their skill level or academic major.
+                            We believe that chess is a valuable tool for developing critical thinking and
+                            problem-solving
+                            skills.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>New to Chess?</h3>
+                        <p class="club-description">
+                            Don't worry! We welcome players of all skill levels, from beginners to advanced players.
+                            Our club provides a supportive and inclusive environment where members can learn and grow
+                            together.
+                            Here are some resources to help you get started:
+                        </p>
+                        <!------------ External Chess Resources ------------>
+                        <ul class="club-description">
+                            <li><a href="https://www.chess.com/learn-how-to-play-chess" target="_blank">Chess.com -
+                                    Learn
+                                    How to Play Chess</a></li>
+                            <li><a href="https://www.instructables.com/Playing-Chess/" target="_blank">How to Play Chess
+                                    -
+                                    Chess Basics for Beginners</a></li>
+                        </ul>
+                        <p class="club-description">
+                            To the right you'll find the rating system used by the club.
+                            The rating system is a method used for calculating the
+                            relative skill levels of players in chess.
+                        </p>
+                    </div>
+                </article>
+                <!------------ Chess Board + Rating Images ------------>
+                <div class="about-us-image-box">
+                    <img src="images/chess_board.png" alt="Chess Board" width="500" height="460">
+                    <img src="images/rating.png" alt="Chess Rating" width="300" height="300">
+                </div>
+            </div>
+        </section>
+
+        <!------------ Section 3 - Activities & Events ------------>
+        <section id="events">
+            <!------------ Activities Introduction ------------>
+            <div class="section-content">
+                <article>
+                    <h1> &#127922; Activities & Events </h1>
+                    <p> The club organizes regular social activities and events, including weekly chess tournaments,
+                        learning workshops,and social gatherings. Members have the opportunity to participate in local
+                        chess
+                        competitions, as well as the opportunity to learn from experienced players. The club also
+                        hosts casual game nights where members can relax and enjoy playing chess in a friendly
+                        environment.
+                    </p>
+                </article>
+            </div>
+            <div class="section-events">
+                <!------------ Activities Table ------------>
+                <input type="search" id="tableSearch" placeholder="Search activity...">
+                <table id="activities-table">
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                    </tbody>
+                </table>
+                <p id="no-results" class="hidden">
+                    No matching activities found.
+                </p>
+                <!------------ Future events Table ------------>
+                <div id="upcoming-events-container">
+                    <h3>Upcoming Club Events</h3>
+                    <table id="countdown-table">
+                        <thead>
+                            <tr>
+                                <th>Future Event</th>
+                                <th>Date & Time</th>
+                                <th>Countdown</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-events-body">
+                        </tbody>
+                    </table>
+                    <div class="current-time">
+                        <p style="font-weight: bold;">Current Date & Time: <br> <span id="current-date-time"></span></p>
+                    </div>
+                </div>
+                <!------------ Activity Images ------------>
+                <div class="event-images" id="event-gallery">
+                    <figure>
+                        <figcaption>Chess Tournament</figcaption>
+                        <img src="images/tournament.jpg" alt="Chess Tournament" width="400" height="300">
+                    </figure>
+                    <figure>
+                        <figcaption>Chess Workshop</figcaption>
+                        <img src="images/teaching.png" alt="Chess Workshop" width="400" height="300">
+                    </figure>
+                    <figure>
+                        <figcaption>Chess Social</figcaption>
+                        <img src="images/social.png" alt="Chess Social" width="350" height="300">
+                    </figure>
+                </div>
+            </div>
+        </section>
+        <!------------ Section 4 - Member Benefits / Club Highlights ------------>
+        <section id="membership_id">
+            <div class="section-content-membership">
+
+                <!-- Member Benefits -->
+                <div class="membership-column">
+                    <button type="button" id="benefitsBtn">🎁 Member Benefits ▼</button>
+                    <div id="benefits-content">
+                        <p>
+                            Members of the HUFS Chess Club enjoy a variety
+                            of benefits, including the following:
+                        </p>
+
+                        <ul class="list">
+                            <li>&#9819; Weekly chess games</li>
+                            <li>&#127942; Friendly tournaments</li>
+                            <li>&#128218; Chess workshops</li>
+                            <li>&#129309; Meet new players</li>
+                            <li>&#128200; Improve your skills</li>
+                            <li>&#127881; Access to exclusive events</li>
+                            <li>&#127757; Participate in international tournaments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Club Highlights -->
+                <div class="membership-column">
+                    <button type="button" id="highlightsBtn">✨ Club Highlights ▶</button>
+                    <div id="highlights-content" class="hidden">
+                        <p>
+                            The HUFS Chess Club has a rich history of
+                            achievements and highlights:
+                        </p>
+
+                        <ul class="list">
+                            <li>&#127942; Won the 2025 HUFS Chess Tournament</li>
+                            <li>&#127942; Hosted the 2026 HUFS Chess Workshop</li>
+                            <li>&#127942; Participated in the 2027 International Chess Championship</li>
+                            <li>&#127942; Organized a charity chess event in 2028</li>
+                            <li>&#127942; Featured in the HUFS student newspaper in 2029</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!------------ Section 5 - Club Rules & Fun Facts ------------>
+        <section id="rules_facts">
+            <div class="section-content">
+                <!------------ Club Rules ------------>
+                <article>
+                    <h1> &#128221; Club Rules </h1>
+                    <p> The HUFS Chess Club has a set of rules &amp; guidelines that
+                        <br> members are expected to follow,
+                        including the following:
+                    </p>
+                    <ul class="list">
+                        <li>Respect other members and their opinions &hearts;</li>
+                        <li>Follow the rules of chess and fair play &check;</li>
+                        <li>Attend meetings and events regularly &star;</li>
+                        <li>Participate in club activities and events &clubs;</li>
+                        <li>Have fun while playing! &diamond;</li>
+                    </ul>
+                </article>
+                <!------------ Chess Fun Facts ------------>
+                <aside id="fun-facts">
+                    <h3 style="text-decoration: underline;"> &#129488; 5 Fun Facts about Chess </h3>
+                    <p>
+                        1. Did you know that the world best chess player, Magnus Carlsen, has a peak rating of 2882?
+                        <br> <br>
+                        2. The longest chess game theoretically possible is 5,949 moves. <br><br>
+                        3. The number of possible unique chess games is far greater than the number of atoms in the
+                        universe. <br><br>
+                        4. If you get a checkmate in one move, it is called a "Fool's Mate". <br><br>
+                        5. You get the title of a 'Grandmaster' after achieving a certain level of skill and performance
+                        in the game. <br><br>
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <!------------ Section 5 - Club Interests ------------>
+        <section id="interests-section">
+            <div class="interest-content">
+                <h1>🤓 Club Interests &amp; Skills</h1>
+
+                <div class="hbox">
+                    <div class="interest-left">
+                        <h3>Current Interest List</h3>
+
+                        <ul id="interest-list" class="list"></ul>
+
+                        <hr>
+                        <p>Total unique interests:
+                            <span id="itemCount">0</span>
+                        </p>
+                    </div>
+
+                    <div class="interest-right" id="add-interest-container">
+                        <h3>Add your own interest</h3>
+
+                        <div class="interest-controls">
+                            <input type="text" id="interest-input" placeholder="Enter an interest...">
+
+                            <button class="interest-btn" type="button" id="add-interest-btn">
+                                Add Interest
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!------------ Section 6 - Event Participation ------------>
+        <section id="participation-section">
+            <div class="interest-content">
+                <h1>🕰️ Event Participation</h1>
+
+                <div class="hbox">
+                    <div class="interest-left">
+                        <h3>Current Event Participation</h3>
+                        <ul id="participation-list" class="list"></ul>
+                        <hr>
+                        <p>Total participants:
+                            <span id="participant-count">0</span>
+                        </p>
+                    </div>
+
+                    <div class="interest-right" id="event-registration-container">
+                        <h3>Register for an event</h3>
+
+                        <div class="interest-controls">
+                            <select id="event-select"></select>
+
+                            <button class="interest-btn" type="button" id="event-register-btn">
+                                Register
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section - Media -->
+        <section>
+            <div class="media-content">
+
+                <h1>🎥 Gameplay</h1>
+                <div id="media-container">
+                    <video src="media/chess_play.mp4" controls loop autoplay muted></video>
+                    <video src="media/chess_play3.mp4" controls loop autoplay muted></video>
+                </div>
+            </div>
+        </section>
+        <!------------ Section 6 - Registration Form ------------>
+        <section id="form-section">
+            <div class="section-content">
+                <!------------ Registration Form ------------>
+                <div id="registration-container">
+                    <h1> Register here </h1>
+                    <form action="myclub.html" method="get" autocomplete="on">
+                        <div class="fieldset-container">
+                            <fieldset>
+                                <legend>Information</legend>
+
+                                <div class="form-grid">
+                                    <div class="form-field">
+                                        <label for="fname_id">First Name*:</label>
+                                        <input required type="text" id="fname_id" name="fname" maxlength="15"
+                                            placeholder="Enter First Name..." autocomplete="given-name">
+                                        <p class="error" id="fname_msg"></p>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="lname_id">Last Name*:</label>
+                                        <input required type="text" id="lname_id" name="lname" maxlength="15"
+                                            placeholder="Enter Last Name..." autocomplete="family-name">
+                                        <p class="error" id="lname_msg"></p>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="phone_id">Phone*:</label>
+                                        <input required type="tel" id="phone_id" name="phone" maxlength="13"
+                                            inputmode="numeric" pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}"
+                                            placeholder="010-1234-5678">
+                                        <p class="error" id="phone_msg"></p>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="email_id">Email*:</label>
+                                        <input required type="email" id="email_id" name="email" size="20"
+                                            placeholder="Enter Email...">
+                                        <p class="error" id="email_msg"></p>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="skill_level_id">Skill Level:</label>
+                                        <select name="skill_level" id="skill_level_id">
+                                            <option value="Complete Beginner">Complete Beginner (0-400)</option>
+                                            <option value="Beginner">Beginner (400-800)</option>
+                                            <option value="Casual Player">Novice / Casual Player (800-1200)</option>
+                                            <option value="Intermediate">Intermediate (1200-1600)</option>
+                                            <option value="Strong Intermediate">Strong Intermediate (1600-1800)</option>
+                                            <option value="Advanced Club Player">Advanced Club Player (1800-2000)
+                                            </option>
+                                            <option value="Expert">Expert (2000-2200)</option>
+                                            <option value="Master Level">Master Level (2200+)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="major_id">Major of Study:</label>
+                                        <input id="major_id" list="major_list" name="major"
+                                            placeholder="Enter your major...">
+                                        <datalist id="major_list">
+                                            <option value="Computer Science">
+                                            <option value="Business Administration">
+                                            <option value="International Studies">
+                                            <option value="English">
+                                            <option value="Economics">
+                                            <option value="Political Science">
+                                        </datalist>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="membership_interest">Membership Interest:</label>
+                                        <select id="membership_interest">
+                                            <option value="Casual Chess">Casual Chess</option>
+                                            <option value="Competitive Chess">Competitive Chess</option>
+                                            <option value="Chess Workshops">Chess Workshops</option>
+                                            <option value="Social Activities">Social Activities</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="date_id">Date and Time: </label>
+                                        <div style="display:flex; gap: 10px; ">
+                                            <input class="datetime" type="date" id="date_id" name="date">
+                                            <input class="datetime" type="time" id="time_id" name="time">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-field full-width">
+                                        <div class="comment-box">
+                                            <label for="comments_id">Comment: </label>
+                                        </div>
+                                        <textarea class="comment" id="comments_id" name="comments" rows="8" cols="50"
+                                            maxlength="200" placeholder="Enter your comments..."></textarea>
+                                        <p>characters: <span id="wordcount">0</span>/200</p>
+                                    </div>
+
+                                    <div class="btn-container full-width">
+                                        <input id="reset_input" class="form-btn" type="button" value="Reset">
+
+                                        <input id="preview_input" class="form-btn" type="button"
+                                            value="Preview Application">
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- Section 7 - Application Preview -->
+        <section id="preview-section">
+            <div id="preview-box">
+                <h1>Preview Form</h1>
+
+                <div class="preview">
+                    <div class="preview-grid">
+                        <p>First Name: <span id="preview-fname"></span></p>
+                        <p>Last Name: <span id="preview-lname"></span></p>
+                        <p>Phone: <span id="preview-phone"></span></p>
+                        <p>Email: <span id="preview-email"></span></p>
+                        <p>Skill Level: <span id="preview-skill"></span></p>
+                        <p>Major: <span id="preview-major"></span></p>
+                        <p>Date: <span id="preview-date"></span></p>
+                        <p>Time: <span id="preview-time"></span></p>
+                        <p>Membership Interest: <span id="preview-interest"></span></p>
+
+                        <p class="full-width">
+                            Comments: <span id="preview-comments"></span>
+                        </p>
+
+                    </div>
+
+                    <div class="confirm-box">
+                        <p id="confirmation-msg"></p>
+                    </div>
+
+                    <div class="buttons-container">
+                        <input class="form-btn" id="submit_input" type="button" value="Submit Application">
+                        <p id="submit-msg" style="color:#ff6b6b;"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!------------------------------ FOOTER -------------------------------->
+    <footer id="footer">
+        <!------------ Sitemap ------------>
+        <div class="footer-sitemap">
+            <a href="#home">Home</a>
+            <a href="#about_id">About</a>
+            <a href="#events">Events</a>
+            <a href="#membership_id">Membership</a>
+            <a href="#rules_facts">Rules & Facts</a>
+            <a href="#form-section">Registration</a>
+        </div>
+
+        <!------------ Contact Information ------------>
+        <div id="footer-contact">
+            <div class="contact-info">
+                <p>Author: Nikolaj Nguyen</p>
+                <p>ID: 20268579</p>
+                <p>Email: nikolaj.nguyen@hufs.ac.kr</p>
+                <p>Tel: 031-330-4268</p>
+            </div>
+        </div>
+
+        <!------------ Back to Top ------------>
+        <a href="#home">
+            <img src="images/chess_logo.png" alt="HUFS Chess Club Logo" width="100" height="100">
+        </a>
+        <p><a class="back-to-home" href="#home">Back to Top</a></p>
+
+        <!------------ Copyright ------------>
+        <p class="footer-copyright">
+            Copyright &copy; Hankuk University of Foreign Studies. All Rights Reserved.
+        </p>
+
+    </footer>
+</body>
+
+</html>
